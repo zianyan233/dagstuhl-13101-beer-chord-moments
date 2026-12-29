@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the original problem source."
+title: "Visibility by chord moments: another proof of the linear Beer bound"
+type: software
+authors:
+  - given-names: Yuanhongde
+    family-names: Wang
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: 1.0.0
+date-released: 2026-12-29
+repository-code: "https://github.com/zianyan233/dagstuhl-13101-beer-chord-moments"
+license-url: "https://github.com/zianyan233/dagstuhl-13101-beer-chord-moments/blob/main/LICENSE"

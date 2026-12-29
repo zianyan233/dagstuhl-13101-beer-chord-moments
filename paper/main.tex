@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\area}[1]{\lvert #1\rvert}
+\title{Visibility by chord moments:\\another proof of the linear Beer bound}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+The probability that two uniform points of a simple polygon see one
+another is at most a constant times its convexity ratio. We give another
+proof of this known theorem of Balko, Jel\'inek, Valtr and Walczak.
+We use their geometric partition, but replace the assignment of visible
+pairs across levels by a comparison on each line. This comparison also
+controls pairs in any prescribed set of directions above a distance
+threshold. Inside one piece, triangle areas above and below a horizontal
+slice bound its visible length. The resulting bound is
+$36\log(27/4)$ times the ratio of the largest inscribed \emph{triangle}
+area to the polygon area.
+\end{abstract}
+
+\section{The question and the scope of the proof}
+
+Problem 6 in Section 4 of the report of Dagstuhl Seminar 13101
+\cite[p.~22]{report} was presented by G\"unter Rote and attributed to
+Sergio Cabello and Maria Saumell. For a polygon of area one, write
+$C_{\max}$ for the area of a largest convex polygon contained in it.
+Drawing two points independently and uniformly gives a visibility
+probability at least $C_{\max}^2$. The question asks for an upper
+bound of order $C_{\max}$, with an absolute constant. The separate
+variant for holes matters: the main question is for simple polygons,
+as also specified just before Theorem 1.3 of \cite{beer}.
+
+Let $P$ be the closed region of a simple planar polygon of positive
+area $A$. Visibility means inclusion of the entire closed segment.
+Write $T$ for the largest area of a triangle in $P$; a maximum exists
+by compactness of the set of feasible vertex triples. Let $b(P)$ be
+the visibility probability (the Beer index). Logarithms are natural.
+\begin{theorem}\label{main}
+For every such $P$,
+\[
+ b(P)\ \le\ 36\log(27/4)\,\frac{T}{A}
+ \ \le\ 36\log(27/4)\,\frac{C_{\max}}{A}.
+\]
+\end{theorem}
+This includes the star-shaped polygon variant. Section~\ref{holes}
+addresses the two other variants. The particular estimate using $T$
+and the distance comparison below are features of this derivation,
+not additional demands of the original question.
+
+\paragraph{Prior proofs.}
+Cabello et al.~\cite[\S3]{potato} control visibility from a diagonal
+and use a balanced recursion in the general case, with a logarithmic
+factor. Balko et al.~\cite[Theorem 1.3 and Corollary 1.4]{beer}
+prove the linear bound with constant 180, even covering a broader
+class of planar sets. Nakano \cite[\S6]{nakano} identifies the
+equivalent inequality in Sibley's terminology and invokes that
+corollary. We neither claim a first solution nor address the optimal
+constant.
+
+Here is precisely where the proofs part ways.
+\begin{enumerate}
+\item We retain the link-level partition and the three-piece
+property from \cite[Lemmas 2.5--2.6]{beer}. We start it at a boundary
+edge rather than splitting the domain along an interior diagonal.
+\item The central Lemma 2.7 of \cite{beer} assigns each visible pair
+to one endpoint, treating different positions relative to a base
+segment with several trapezoids. We do not use this lemma. We sum
+over entire chords, paying a convexity loss once, regardless of
+where either original endpoint lies. Only pairs within one piece
+remain to be estimated.
+\item The elementary fact that links to a common base can cross
+also occurs in \cite[Theorem 9]{potato}. Instead of trapping a
+lower point in a trapezoid about a chosen link from the upper point,
+we compare \emph{two} lower points at equal height. Their separation
+obeys two simultaneous bounds; we integrate their lower envelope.
+\end{enumerate}
+
+\section{Transferring visibility to individual pieces}
+
+For a region $U$, let $\V_U(E,d)$ be the four-dimensional Lebesgue
+measure of ordered pairs $(p,q)$ in $U$ with $[p,q]\subset U$,
+$\|p-q\|\ge d$ and unoriented line angle in a Borel set
+$E\subset[0,\pi)$. Ignore the null diagonal. Write
+$\V_U=\V_U([0,\pi),0)$, so $\V_P=A^2 b(P)$.
+
+\paragraph{Geometric input.}
+Take $R$ to be the interior of $P$ together with the relative interior
+of one edge. It is a rooted set in the sense of \cite{beer}: it is
+bounded, polygonally connected and simply connected, and at each
+included boundary point it locally includes exactly a closed half
+disk. Indeed, a boundary point can first be joined straight into the
+interior, and a homeomorphism from a closed disk onto the polygon
+identifies $R$ with the open disk plus an open boundary arc, contractible
+by radial contraction. Passing from $P$ to $R$ costs no pair measure:
+apart from endpoints on the boundary, an interior-to-interior segment
+touching the boundary without leaving $P$ must run through a vertex
+or along an edge. These supporting lines form a null family.
+
+Starting at the included edge, group points by the minimum number
+of straight links needed to reach them from the edge in $R$, counting
+the edge in level one. Take the polygonally connected components
+of each level. By \cite[Lemmas 2.5--2.6]{beer} these bodies $\B$
+partition $R$ and have the following properties:
+\begin{itemize}
+\item Each $B$ is itself rooted, with an open segment as its included
+boundary, and every point sees some point of this root inside $B$.
+\item Each closed segment in $R$ splits into at most three intervals
+in individual bodies: a minimum-level interval and at most two end
+intervals in the next level.
+\end{itemize}
+The bodies are countable in number since each contains an open disk.
+Each lies on one side of its root line: the local inward side is
+constant on the connected root, and every nonroot point is joined to
+the root by a segment initially entering that side. A segment along
+the root line cannot continue through a missing endpoint. Thus all
+interior points have strictly positive height above the root.
+
+The same three-interval assertion holds on any open component of
+the intersection of a line with the interior of $P$: four successive
+points with consecutive body labels different would contradict the
+closed-segment assertion on their span. Endpoint conventions do not
+affect lengths. For measurability one can work entirely with open
+interiors off null sets. Body interiors are open and the omitted
+roots form a countable union of segments. A segment in a body with
+both endpoints interior has strictly positive height throughout,
+so lies in its interior. Inclusion of a compact segment in an open
+set is an open condition on its endpoints.
+
+\begin{lemma}[Directional distance comparison]\label{transfer}
+For every $E$ as above and $d\ge0$,
+\[
+ \V_P(E,d)\ \le\ 9\sum_{B\in\B}\V_B(E,d/3).
+\]
+\end{lemma}
+\begin{proof}
+Write $e=(\cos\theta,\sin\theta)$ and $n=(-\sin\theta,\cos\theta)$.
+Parameterize $p=sn+ue$, $q=sn+ve$.
+Off the diagonal this is one-to-one for $0\le\theta<\pi$;
+the absolute Jacobian is $|u-v|$, by subtracting the two normal
+coordinate rows of the differential in the moving frame. Along
+each line, both points must be in the same connected interval.
+An interval of length $L$ contributes, for $L\ge d$,
+\[
+ 2\int_d^L (L-r)r\,dr=\tfrac13(L-d)^2(L+2d).
+\]
+For $L<d$ its contribution is zero. Thus with
+$F_d(L)=(L-d)_+^2(L+2d)$ we integrate the sum of $F_d(L)/3$
+over the component intervals against $ds\,d\theta$, restricting
+$\theta$ to $E$. This is just change of variables and Tonelli;
+the interval sums are also the measurable inner integrals over $u,v$.
+
+For lengths $a,b,c$ of the pieces of one interval, padding by zeros,
+$L=a+b+c$. The function $F_t$ is convex on $[0,\infty)$: its
+derivative is zero up to $t$ and $3(L^2-t^2)$ thereafter. Hence
+\[
+ F_d(L)=27F_{d/3}(L/3)
+ \le 9\big(F_{d/3}(a)+F_{d/3}(b)+F_{d/3}(c)\big).
+\]
+Every pair internal to a piece contributes within its body, with
+disjoint pair sets for different pieces. Summation and integration
+give the claim.
+\end{proof}
+
+The threshold change cannot be dropped from this linewise argument:
+three equal pieces can each be shorter than $d$ while their union
+is longer. At zero threshold the factor nine is attained on three
+equal lengths; this is not a sharpness claim about polygons.
+
+\section{A two-sided estimate on one slice}
+
+Fix a body $B$ with horizontal root at height zero. Let $p$ have
+height $h>0$. For $0<t<h$ let $S_t$ be the set of abscissae of
+points at height $t$ visible from $p$ within $B$.
+\begin{lemma}\label{slice}
+For two points $a,b$ of this slice at horizontal separation $w$,
+\[
+             w(h-t)\le 2T,\qquad wt\le 4T.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $a$ is left of $b$ and $w>0$. Join them respectively to
+root points $a',b'$ that they see. The chain from $a$ down to the
+root and back to $b$ contains a simple path joining them strictly
+below height $t$ except at its ends: if the links meet, use just
+their portions up to the meeting point. Together with $ap,pb$
+this forms a simple closed curve in $P$. Its filled region lies in
+$P$, since the complement of $P$ is connected and unbounded.
+Above height $t$ it fills the triangle $pab$, including its base by
+closure. This proves the first inequality without assuming the slice
+is an interval.
+
+If the feet have the same order or coincide, the lower part is a
+trapezoid or triangle containing the triangle $aba'$. Then $wt\le2T$.
+Otherwise the two links cross at height $s$ with $0<s<t$. Put
+$D=|a'b'|$. The upper triangle with base $ab$ and apex at the crossing
+is filled by the preceding argument. The lower triangle on $a'b'$
+is filled as well, since its boundary lies in $P$. Similarity gives
+\[
+       w(t-s)\le 2T,\qquad Ds\le 2T,\qquad ws=D(t-s).
+\]
+If $s\le t/2$, double the first bound. Otherwise $D\ge w$,
+so $wt=w(t-s)+ws\le 4T$.
+\end{proof}
+
+For each $p$ the area visible strictly below it is at most
+\[
+ \int_0^h \min\left\{\frac{2T}{h-t},\frac{4T}{t}\right\}dt
+ = T\left(2\log 3+4\log(3/2)\right)=:KT .
+\]
+Indeed slice length is bounded by diameter, even for a disconnected
+slice with missing extremal points. The switch occurs at $2h/3$.
+By symmetry, ignoring pairs at equal height, $\V_B\le 2KT\area B$.
+Lemma~\ref{transfer} at zero threshold now gives
+\[
+ A^2 b(P)\le 9\sum_B\V_B\le 18KT A .
+\]
+Since $18K=36\log(27/4)$, this proves Theorem~\ref{main}.
+
+\section{Why holes change the answer}\label{holes}
+
+The report credits S\'andor Fekete with the puncture observation.
+For arbitrary sets see also \cite[Proposition 3.7]{beer}. Here is
+a finite polygonal realization covering both the unrestricted-region
+and polygon-with-holes variants.
+
+For $n\ge2$ divide the unit square into $n^2$ equal squares and
+remove an open square of side $\varepsilon=n^{-6}$ centered in each.
+Every point of the original square is within $\sqrt2/(2n)$ of a
+removed center. No closed disk in the remaining region can have
+radius larger than this. A convex polygon of area $M>0$ and diameter
+$D$ contains a triangle on a diameter with altitude at least
+$M/(2D)$: its projection along the diameter has length $D$, and
+the perpendicular projection has length at least $M/D$. The
+triangle has perimeter at most $3D$, hence inradius at least
+$M/(6D)$. As $D\le\sqrt2$, we have $M\le6/n$.
+
+Draw the endpoints first in the full square. For a fixed hole
+center $z$, the chance that the first point $p$ lies within
+$\delta=n^{-2}$ of $z$ is at most $\pi\delta^2$. Otherwise a hit
+requires the line through the endpoints to pass within
+$\varepsilon$ of $z$. The sine of its angle with $pz$ is at most
+$\varepsilon/\delta$. Thus the second endpoint is within
+$\sqrt2\varepsilon/\delta$ of the line $pz$, a strip cutting area
+at most $4\varepsilon/\delta$ from the square. The union bound
+over all holes is at most $(\pi+4)n^{-2}$. The probability that both endpoints survive is
+$(1-n^2\varepsilon^2)^2$. Conditional on this event, the failure
+probability is at most $(\pi+4)n^{-2}/(1-n^2\varepsilon^2)^2$. Consequently
+visibility tends to one while the convexity ratio tends to zero.
+Scaling back to unit area preserves both ratios.
+
+\section{Verification boundary}
+
+The file \texttt{Key.lean} checks the chord integral, the threshold
+inequality by a supporting polynomial, its cubic specialization,
+the crossing calculation, the passage from pairwise separation to
+Lebesgue length, and the two logarithmic integrals. For the
+normalized slice use coordinates $(hx,y/h)$, of determinant one,
+where $h$ is the height of the fixed point. Set the endpoint slices
+to empty. In \texttt{Chord.integrated}, the chord measure counts
+component intervals against line measure, and the point measure
+is area on a unit-area polygon. The sum of the piece cubes integrates
+to six times the integral of the lower visible area: three from
+the chord formula and two from ordering by height. Here one takes
+maximal intervals of constant body label; off the root lines these
+are exactly the intervals of the body interiors up to endpoints.
+Lengths can be listed measurably, for instance by enumerating rational
+coordinates in open line sections and retaining the first in each
+interval. The sections are bounded and only finitely many polygon
+edges can cut a line.
+
+This last theorem is conditional on the geometric data, integrability
+and the within-body integral identity. The geometric partition,
+Jacobian and identification with polygon visibility, planar filling
+arguments, and hole construction are paper proofs, not Lean results.
+
+\begin{thebibliography}{9}
+\bibitem{report}
+O.~Cheong, K.~Mehlhorn and M.~Teillaud (eds.),
+\href{https://doi.org/10.4230/DagRep.3.3.1}{Computational Geometry
+(Dagstuhl Seminar 13101)}, Dagstuhl Reports \textbf{3}(3) (2013),
+1--23. \href{https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume03/issue03/13101/DagRep.3.3.1/DagRep.3.3.1.pdf\#page=22}{Section 4, Problem 6, p.~22}.
+\bibitem{potato}
+S.~Cabello, J.~Cibulka, J.~Kyn\v cl, M.~Saumell and P.~Valtr,
+\href{https://doi.org/10.1137/16M1079695}{Peeling potatoes near-optimally
+in near-linear time}, SIAM J. Comput. \textbf{46} (2017), 1574--1602.
+\href{https://arxiv.org/abs/1406.1368}{Author version}.
+\bibitem{beer}
+M.~Balko, V.~Jel\'inek, P.~Valtr and B.~Walczak,
+\href{https://doi.org/10.1007/s00454-016-9821-3}{On the Beer index
+of convexity and its variants}, Discrete Comput. Geom.
+\textbf{57} (2017), 179--214.
+\href{https://arxiv.org/abs/1412.1769}{Author version}.
+\bibitem{nakano}
+M.~Nakano, Sibley's guard-point convexity measure: a perimeter
+counterexample and a dominance bound,
+\href{https://arxiv.org/abs/2606.05052v2}{arXiv:2606.05052v2} (2026).
+\end{thebibliography}
+\end{document}
