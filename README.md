@@ -1,5 +1,7 @@
 # Visibility by chord moments: another proof of the linear Beer bound
 
+[Zenodo archive](https://doi.org/10.5281/zenodo.25835624)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Cabello–Saumell, presented by Rote, Problem 6](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume03/issue03/13101/DagRep.3.3.1/DagRep.3.3.1.pdf#page=22). Another proof of the known linear bound of Balko–Jelínek–Valtr–Walczak for every simple polygon. We use their geometric partition, not their pair-assignment lemma. Chord integration and horizontal sections give b(P) ≤ 36 log(27/4) T(P)/area(P), with T the maximum triangle area. A directional distance comparison is separate from the original question. Polygon geometry and the finite-hole counterexample are on paper.

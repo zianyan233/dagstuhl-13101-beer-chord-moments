@@ -32,5 +32,7 @@
       "url": "https://arxiv.org/pdf/2606.05052v2#page=8"
     }
   ],
-  "scope": "[Cabello–Saumell, presented by Rote, Problem 6](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume03/issue03/13101/DagRep.3.3.1/DagRep.3.3.1.pdf#page=22). Another proof of the known linear bound of Balko–Jelínek–Valtr–Walczak for every simple polygon. We use their geometric partition, not their pair-assignment lemma. Chord integration and horizontal sections give b(P) ≤ 36 log(27/4) T(P)/area(P), with T the maximum triangle area. A directional distance comparison is separate from the original question. Polygon geometry and the finite-hole counterexample are on paper."
+  "scope": "[Cabello–Saumell, presented by Rote, Problem 6](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume03/issue03/13101/DagRep.3.3.1/DagRep.3.3.1.pdf#page=22). Another proof of the known linear bound of Balko–Jelínek–Valtr–Walczak for every simple polygon. We use their geometric partition, not their pair-assignment lemma. Chord integration and horizontal sections give b(P) ≤ 36 log(27/4) T(P)/area(P), with T the maximum triangle area. A directional distance comparison is separate from the original question. Polygon geometry and the finite-hole counterexample are on paper.",
+  "doi": "10.5281/zenodo.25835624",
+  "zenodoDoi": "10.5281/zenodo.25835624"
 }
